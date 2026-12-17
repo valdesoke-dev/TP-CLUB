@@ -1,0 +1,6 @@
+04/12/26
+Git : outil de versionnement du code source
+Màj de l'app: 0.00.0
+0=version actuel
+00= nombres de fonctionnalités ajoutées
+
