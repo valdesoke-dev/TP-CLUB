@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Help</title>
+
+    <style>
+    body {
+        margin: auto;
+        
+    }
+
+    form {
+            background-color: rgb(117, 14, 14);
+            color: white;
+            padding: 20px;
+            max-width: 500px;
+            margin: 40px auto;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+    input, select, textarea, button , #titre {
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            font: inherit;
+        }
+
+    div {
+        padding: 12px;
+        border-radius: 5px;
+        border: 1px solid;
+        font: inherit;
+        display: flex;
+        flex-direction: column;
+    }    
+
+    button { cursor: pointer; font-weight: bold; }
+
+    /* Filtre */
+    label[for="filtre"] {
+        display: block;
+        max-width: 500px;
+        margin: 0 auto 8px;
+        font-weight: bold;
+    }
+
+    #filtre {
+        display: block;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto 20px;
+        border: 1px solid #ccc;
+    }
+
+    /* Liste */
+    #listdemandes {
+        max-width: 500px;
+        margin: 0 auto 40px;
+        padding: 0;
+        border: none;
+    }
+
+    /* Cartes */
+    #listdemandes > div {
+        border: 1px solid #ddd;
+        border-left: 6px solid rgb(117, 14, 14);
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        overflow-wrap: break-word;
+    }
+
+    #listdemandes h3 {
+        margin: 0 0 8px;
+        color: rgb(117, 14, 14);
+    }
+
+    #listdemandes select,
+    #listdemandes button {
+        padding: 8px 12px;
+        margin: 4px 8px 0 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    #listdemandes .supprimer {
+        background-color: rgb(117, 14, 14);
+        border-color: rgb(117, 14, 14);
+        color: white;
+    }
+</style>
+
+</head>
+
+<body>
+
+    <center><h1>Bienvenue sur Campus Help</h1>
+    <h3>Soumettez votre demande et nous y répondons</h3></center>
+
+    <label for="filtre">Filtrer par catégorie</label>
+    <select id="filtre">
+        <option value="">Toutes</option>
+        <option value="Informatique">Informatique</option>
+        <option value="Direction">Direction</option>
+        <option value="Bibliothèque">Bibliothèque</option>
+        <option value="Maintenance">Maintenance</option>
+    </select>
+    
+    <form action="" id = "form">
+        <label for="name"  > Nom </label>
+        <input type = "text" id ="nom" placeholder = "Entrez votre nom" required >
+        
+         <label for="name"  > Titre </label>
+        <input type = "text" id ="titre" placeholder = "Entrez le titre de votre demande" required >
+       
+        <label for="name" > Demande </label> 
+            <textarea placeholder = "Soyez bref et précis" id ="request"  required maxlength = "200">
+            </textarea> 
+
+        <label for="name" > Catégories </label>
+        <select name = "catégories" id ="category" required>
+            <option value = "">--Sélectionnez une catégorie--</option>
+            <option value = "1">Informatique</option>
+            <option value = "2">Direction</option>
+            <option value = "3">Bibliothèque</option>
+            <option value = "4">Maintenance</option>
+        </select> 
+
+        <button type="submit" id ="btn">Envoyer la demande</button>
+
+    </form>
+
+    
+ 
+    <div id="listdemandes"></div>
+
+    <script type = "module" src = "main.js"></script>
+    
+    
+
+</body>
+</html>
