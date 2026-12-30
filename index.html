@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusHelp — Défi pratique</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f9; color: #1e293b; }
+    header { padding: 22px; background: #7f1d1d; color: white; }
+    main { max-width: 900px; margin: 26px auto; padding: 0 16px; }
+    .bloc { background: white; padding: 22px; margin-bottom: 18px; border-radius: 10px; box-shadow: 0 3px 12px #0000000d; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    textarea { min-height: 85px; resize: vertical; }
+    button { margin-top: 14px; padding: 10px 15px; border: 0; border-radius: 6px; color: white; background: #b91c1c; cursor: pointer; }
+    .carte { border-left: 4px solid #b91c1c; padding: 12px; margin: 12px 0; background: #fff7f7; }
+    .petit { color: #64748b; font-size: .9rem; }
+    .erreur { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CampusHelp — Espace demandes</h1>
+    <p>Défi de refactorisation • Travail en binôme ou trio</p>
+  </header>
+
+  <main>
+    <section class="bloc">
+      <h2>Nouvelle demande étudiante</h2>
+      <form id="f">
+        <label for="n">Nom complet</label>
+        <input id="n" placeholder="Ton nom" required>
+        <label for="m">Adresse e-mail</label>
+        <input id="m" type="email" placeholder="nom@exemple.com" required>
+        <label for="c">Catégorie</label>
+        <select id="c">
+          <option value="Scolarité">Scolarité</option>
+          <option value="Matériel">Matériel</option>
+          <option value="Connexion">Connexion</option>
+          <option value="Autre">Autre</option>
+        </select>
+        <label for="p">Priorité</label>
+        <select id="p">
+          <option value="Normale">Normale</option>
+          <option value="Urgente">Urgente</option>
+        </select>
+        <label for="d">Description du problème</label>
+        <textarea id="d" placeholder="Décris clairement ta demande..." required></textarea>
+        <button type="submit">Enregistrer</button>
+      </form>
+      <p id="retour" aria-live="polite"></p>
+    </section>
+
+    <section class="bloc">
+      <h2>Tableau des demandes</h2>
+      <label for="filtre">Filtrer par catégorie</label>
+      <select id="filtre">
+        <option value="Toutes">Toutes les catégories</option>
+        <option value="Scolarité">Scolarité</option>
+        <option value="Matériel">Matériel</option>
+        <option value="Connexion">Connexion</option>
+        <option value="Autre">Autre</option>
+      </select>
+      <div id="resultats"></div>
+      <p class="petit">Les demandes sont conservées uniquement pendant l'utilisation de la page.</p>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
